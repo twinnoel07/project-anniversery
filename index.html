@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6F0" />
+  <title>HAPPIEST 9TH — Pretty &amp; Noel</title>
+
+  <!-- Editorial Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       MAGAZINE DESIGN TOKENS
+       ========================================= */
+    :root {
+      --bg-paper: #FAF6F0;
+      --bg-card: #FFFFFF;
+      --bg-muted: #EFE8DE;
+      --ink-primary: #1D1B1A;
+      --ink-secondary: #5C5550;
+      --accent-rose: #A84A44;
+      --accent-gold: #B68D58;
+      --border-line: #DDD3C7;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    /* Subtle paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      z-index: 9999;
+      background-image: radial-gradient(#000 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+    }
+
+    /* =========================================
+       NAVIGATION / TOP MASTHEAD BAR
+       ========================================= */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .top-bar-inner {
+      padding: 0.85rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .top-bar-brand {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+
+    .top-nav {
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      transition: color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .top-nav a:hover {
+      color: var(--accent-rose);
+    }
+
+    .issue-tag {
+      white-space: nowrap;
+      color: var(--ink-secondary);
+    }
+
+    /* Mobile quick-jump bar (hidden on desktop) */
+    .mobile-nav {
+      display: none;
+    }
+
+    /* =========================================
+       LAYOUT UTILITIES & ANIMATIONS
+       ========================================= */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--border-line);
+      scroll-margin-top: 72px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-rose);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .section-tag::after {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background-color: var(--accent-rose);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .photo-frame {
+      position: relative;
+      background: var(--bg-muted);
+      overflow: hidden;
+      border: 1px solid var(--border-line);
+    }
+
+    /* =========================================
+       1. MAGAZINE COVER
+       ========================================= */
+    .cover {
+      padding: 3rem 0 5rem;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .cover-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      border-bottom: 1px solid var(--ink-primary);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .masthead {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 11vw, 9.2rem);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .masthead-sub {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.5vw, 1.5rem);
+      color: var(--accent-rose);
+      margin-bottom: 2.25rem;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .cover-headlines {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .cover-story-teaser {
+      border-top: 1px solid var(--border-line);
+      padding-top: 1rem;
+    }
+
+    .cover-story-teaser .kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-rose);
+      font-weight: 600;
+    }
+
+    .cover-story-teaser h3 {
+      font-size: 1.55rem;
+      margin: 0.25rem 0;
+    }
+
+    .cover-story-teaser p {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .cover-photo-wrap {
+      aspect-ratio: 3 / 4;
+      position: relative;
+      box-shadow: 0 24px 50px rgba(29, 27, 26, 0.12);
+    }
+
+    .cover-badge {
+      position: absolute;
+      bottom: -18px;
+      right: -18px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--accent-rose);
+      color: #FFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transform: rotate(-10deg);
+      box-shadow: 0 10px 25px rgba(168, 74, 68, 0.3);
+      font-family: var(--font-serif);
+      line-height: 1.1;
+      z-index: 2;
+    }
+
+    .cover-badge strong {
+      font-size: 1.9rem;
+      display: block;
+    }
+
+    .cover-badge span {
+      font-size: 0.65rem;
+      font-family: var(--font-sans);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================
+       2. TABLE OF CONTENTS
+       ========================================= */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .toc-title {
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+
+    .toc-item {
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .toc-item a {
+      display: grid;
+      grid-template-columns: 50px 1fr auto;
+      align-items: baseline;
+      padding: 1.25rem 0;
+      text-decoration: none;
+      color: var(--ink-primary);
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .toc-item a:hover {
+      transform: translateX(8px);
+      color: var(--accent-rose);
+    }
+
+    .toc-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--accent-rose);
+    }
+
+    .toc-name {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+    }
+
+    .toc-desc {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* =========================================
+       3. EDITOR'S LETTER (LOVE LETTER)
+       ========================================= */
+    .letter-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .letter-heading {
+      font-size: clamp(2.15rem, 4.5vw, 3.6rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .letter-heading em {
+      color: var(--accent-rose);
+    }
+
+    .letter-body {
+      background: var(--bg-card);
+      padding: 3.5rem;
+      border: 1px solid var(--border-line);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.04);
+    }
+
+    .letter-body p {
+      margin-bottom: 1.25rem;
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+    }
+
+    .letter-body p.dropcap::first-letter {
+      font-family: var(--font-serif);
+      font-size: 4.2rem;
+      float: left;
+      line-height: 0.82;
+      padding-right: 0.65rem;
+      padding-top: 0.25rem;
+      color: var(--accent-rose);
+      font-weight: 600;
+    }
+
+    .signature {
+      margin-top: 2rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.8rem;
+      color: var(--ink-primary);
+    }
+
+    /* =========================================
+       4. BY THE NUMBERS
+       ========================================= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .stat-number {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      font-weight: 600;
+      color: var(--accent-rose);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-note {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    /* =========================================
+       5. 9 THINGS I ADORE ABOUT YOU (FLIP CARDS)
+       ========================================= */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .reason-card {
+      perspective: 1000px;
+      height: 220px;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .reason-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .reason-card.flipped .reason-inner {
+      transform: rotateY(180deg);
+    }
+
+    .reason-front, .reason-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      padding: 1.75rem;
+      border: 1px solid var(--border-line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .reason-front {
+      background: var(--bg-card);
+    }
+
+    .reason-front .num {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      color: var(--accent-rose);
+      line-height: 1;
+    }
+
+    .reason-front .hint {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-top: 0.75rem;
+    }
+
+    .reason-back {
+      background: var(--ink-primary);
+      color: #FFF;
+      transform: rotateY(180deg);
+    }
+
+    .reason-back p {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      line-height: 1.35;
+      font-style: italic;
+    }
+
+    /* =========================================
+       6. BACK COVER & SURPRISE MODAL
+       ========================================= */
+    .back-cover {
+      text-align: center;
+      padding: 6rem 1.5rem;
+      background: linear-gradient(180deg, var(--bg-paper) 0%, var(--bg-muted) 100%);
+    }
+
+    .back-cover h2 {
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      margin-bottom: 1rem;
+    }
+
+    .back-cover p {
+      max-width: 560px;
+      margin: 0 auto 2.25rem;
+      color: var(--ink-secondary);
+      font-size: 1.02rem;
+    }
+
+    .btn-editorial {
+      display: inline-block;
+      background: var(--accent-rose);
+      color: #FFF;
+      border: none;
+      padding: 1.1rem 2.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-editorial:hover {
+      background: var(--ink-primary);
+      transform: translateY(-2px);
+    }
+
+    .barcode-footer {
+      margin-top: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .barcode {
+      height: 36px;
+      width: 140px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--ink-primary) 0px,
+        var(--ink-primary) 2px,
+        transparent 2px,
+        transparent 5px,
+        var(--ink-primary) 5px,
+        var(--ink-primary) 6px,
+        transparent 6px,
+        transparent 10px
+      );
+      opacity: 0.75;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 27, 26, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1.25rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-ticket {
+      background: var(--bg-paper);
+      border: 2px solid var(--ink-primary);
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 3rem 2.25rem;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+      animation: fadeSlide 0.35s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.65rem;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      font-size: 1.85rem;
+      cursor: pointer;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-ticket h3 {
+      font-size: 2.15rem;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .modal-ticket p {
+      color: var(--ink-secondary);
+      margin-bottom: 1.5rem;
+      font-size: 0.96rem;
+    }
+
+    .ticket-box {
+      border: 1px dashed var(--accent-rose);
+      padding: 1.25rem;
+      background: var(--bg-card);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-style: italic;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1100;
+    }
+
+    /* =========================================
+       TABLET & MOBILE RESPONSIVE DESIGN
+       ========================================= */
+    @media (max-width: 960px) {
+      .cover-grid,
+      .toc-grid,
+      .letter-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      /* Put cover photo right under masthead on smaller screens */
+      .cover-photo-wrap {
+        order: -1;
+        max-width: 440px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .reasons-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 1.25rem;
+      }
+
+      .section {
+        padding: 3.5rem 0;
+        scroll-margin-top: 96px;
+      }
+
+      .top-bar-inner {
+        padding: 0.7rem 1.25rem;
+        gap: 0.5rem;
+      }
+
+      .top-bar-brand {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        line-height: 1.2;
+      }
+
+      .issue-tag {
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+      }
+
+      .top-nav {
+        display: none;
+      }
+
+      .mobile-nav {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 0.5rem 1.25rem 0.65rem;
+        border-top: 1px solid rgba(221, 211, 199, 0.7);
+      }
+
+      .mobile-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .mobile-nav a {
+        flex: 0 0 auto;
+        text-decoration: none;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-secondary);
+        background: var(--bg-card);
+        border: 1px solid var(--border-line);
+        padding: 0.35rem 0.75rem;
+      }
+
+      .cover {
+        padding: 1.5rem 0 3.5rem;
+      }
+
+      .cover-meta {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        font-size: 0.68rem;
+        letter-spacing: 0.13em;
+        gap: 0.2rem;
+      }
+
+      .masthead {
+        font-size: clamp(2.6rem, 13.5vw, 4rem);
+        letter-spacing: 0.03em;
+        margin-top: 0.35rem;
+      }
+
+      .masthead-sub {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .cover-badge {
+        right: 12px;
+        bottom: 12px;
+        width: 84px;
+        height: 84px;
+      }
+
+      .cover-badge strong {
+        font-size: 1.55rem;
+      }
+
+      .cover-badge span {
+        font-size: 0.56rem;
+      }
+
+      .cover-headlines {
+        gap: 1.35rem;
+      }
+
+      .cover-story-teaser h3 {
+        font-size: 1.35rem;
+      }
+
+      .toc-item a {
+        grid-template-columns: 38px 1fr;
+        gap: 0.15rem 0.5rem;
+        padding: 1rem 0;
+      }
+
+      .toc-item a:hover {
+        transform: none;
+      }
+
+      .toc-name {
+        font-size: 1.3rem;
+      }
+
+      .toc-desc {
+        grid-column: 2;
+        font-size: 0.7rem;
+      }
+
+      .letter-body {
+        padding: 1.75rem 1.35rem;
+      }
+
+      .letter-body p {
+        font-size: 0.96rem;
+      }
+
+      .letter-body p.dropcap::first-letter {
+        font-size: 3.3rem;
+        padding-right: 0.5rem;
+      }
+
+      .signature {
+        font-size: 1.55rem;
+      }
+
+      .stats-grid {
+        gap: 0.85rem;
+        margin-top: 1.75rem;
+      }
+
+      .stat-card {
+        padding: 1.4rem 0.85rem;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+      }
+
+      .stat-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+      }
+
+      .stat-note {
+        font-size: 0.78rem;
+        line-height: 1.45;
+      }
+
+      .reasons-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-top: 1.75rem;
+      }
+
+      .reason-card {
+        height: 185px;
+      }
+
+      .reason-back p {
+        font-size: 1.18rem;
+      }
+
+      .back-cover {
+        padding: 4.5rem 1.25rem;
+      }
+
+      .btn-editorial {
+        width: 100%;
+        max-width: 340px;
+        padding: 1.05rem 1.25rem;
+      }
+
+      .modal-ticket {
+        padding: 2.5rem 1.35rem 2rem;
+      }
+
+      .modal-ticket h3 {
+        font-size: 1.85rem;
+      }
+
+      .ticket-box {
+        font-size: 1.12rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas for celebration confetti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Sticky Magazine Navigation -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#cover" class="top-bar-brand">HAPPY ANNIVERSARY MRS. TWINAMATSIKO</a>
+      <nav class="top-nav">
+        <a href="#contents">Contents</a>
+        <a href="#letter">Editor's Note</a>
+        <a href="#numbers">By The Numbers</a>
+        <a href="#reasons">9 Reasons</a>
+      </nav>
+      <span class="issue-tag">Issue No. 09</span>
+    </div>
+    <nav class="mobile-nav" aria-label="Quick navigation">
+      <a href="#contents">Contents</a>
+      <a href="#letter">Editor's Note</a>
+      <a href="#numbers">By The Numbers</a>
+      <a href="#reasons">9 Reasons</a>
+    </nav>
+  </header>
+
+  <!-- =========================================
+       COVER PAGE
+       ========================================= -->
+  <section id="cover" class="cover">
+    <div class="container">
+      <div class="cover-meta">
+        <span>Vol. I — Issue 09</span>
+        <span>Dedicated to you my Love, Pretty</span>
+        <span>Anniversary Date: 9th May, 2025</span>
+      </div>
+
+      <h1 class="masthead">HAPPIEST 9TH</h1>
+      <p class="masthead-sub">The Nine-Month Anniversary Collector's Edition</p>
+
+      <div class="cover-grid">
+        <!-- Left Cover Teasers -->
+        <div class="cover-headlines">
+          <div class="cover-story-teaser">
+            <span class="kicker">Cover Feature</span>
+            <h3>How You Became My Favorite Place to Be</h3>
+            <p>Inside the laughs, late-night talks, and quiet moments that defined our first 274 days.</p>
+          </div>
+          <div class="cover-story-teaser">
+            <span class="kicker">Editorial Essay</span>
+            <h3>An Open Letter to Pretty</h3>
+            <p>Reflections on nine unforgettable months—and why the best is still ahead.</p>
+          </div>
+        </div>
+
+        <!-- Center Cover Photo -->
+        <div class="cover-photo-wrap photo-frame">
+          <img src="WhatsApp Image 2026-12-09 at 10.02.03 PM.jpeg" alt="Pretty and Noel Cover Photo">
+
+          <div class="cover-badge">
+            <strong>09</strong>
+            <span>Months<br>Of Us</span>
+          </div>
+        </div>
+
+        <!-- Right Cover Teasers -->
+        <div class="cover-headlines">
+          <div class="cover-story-teaser">
+            <span class="kicker">By The Numbers</span>
+            <h3>274 Days of Us</h3>
+            <p>Infinite inside jokes, chocolate &amp; food runs, and one favorite person forever.</p>
+          </div>
+          <div class="cover-story-teaser">
+            <span class="kicker">Special Pull-Out</span>
+            <h3>9 Things I Adore About You</h3>
+            <p>Tap each card inside to reveal a little truth I keep noticing about you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       TABLE OF CONTENTS
+       ========================================= -->
+  <section id="contents" class="section">
+    <div class="container toc-grid reveal">
+      <div>
+        <span class="section-tag">In This Issue</span>
+        <h2 class="toc-title">Table of Contents</h2>
+      </div>
+      <ul class="toc-list">
+        <li class="toc-item">
+          <a href="#letter">
+            <span class="toc-num">01</span>
+            <span class="toc-name">A Note From the Editor</span>
+            <span class="toc-desc">Love Letter</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#numbers">
+            <span class="toc-num">02</span>
+            <span class="toc-name">Nine Months by the Numbers</span>
+            <span class="toc-desc">Our Stats</span>
+          </a>
+        </li>
+        <li class="toc-item">
+          <a href="#reasons">
+            <span class="toc-num">03</span>
+            <span class="toc-name">Nine Things I Adore</span>
+            <span class="toc-desc">Flip Cards</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- =========================================
+       01. EDITOR'S LETTER
+       ========================================= -->
+  <section id="letter" class="section">
+    <div class="container letter-layout reveal">
+      <div>
+        <span class="section-tag">01 / Editor's Note</span>
+        <h2 class="letter-heading">Nine months with <em>you</em> feels like my favorite song on repeat.</h2>
+        <div class="photo-frame" style="aspect-ratio: 4/5; margin-top: 1.5rem;">
+          <img src="WhatsApp Image 2026-12-09 at 10.03.06 PM.jpeg" alt="Candid Photo of Pretty and Noel">
+        </div>
+      </div>
+
+      <article class="letter-body">
+        <p class="dropcap">
+          My Love, nine months ago I had no idea just how much brighter, warmer, and funnier my life was about to become. What started as a single spark turned into my favorite routine—waking up excited to talk to you, sharing the tiny details of our days, and turning ordinary afternoons into memories I never want to forget.
+        </p>
+        <p>
+          Thank you for listening, caring, and loving me wholeheartedly, and for the kindness you've shown me even on my worst days. Being with you makes me feel warm, safe, and loved every single time.
+        </p>
+        <p>
+          Nine months is just the beginning, and I want us to keep our story going until we run out of breath—and still continue in our next lives.
+        </p>
+        <div class="signature">Forever yours, Noel.T</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================
+       02. BY THE NUMBERS
+       ========================================= -->
+  <section id="numbers" class="section">
+    <div class="container reveal">
+      <span class="section-tag">02 / By The Numbers</span>
+      <h2 style="font-size: clamp(2rem, 4vw, 3.2rem);">Our First Nine Months in Figures</h2>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">274</div>
+          <div class="stat-label">Days Together</div>
+          <p class="stat-note">And somehow every single one has felt better than the last.</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Inside Jokes</div>
+          <p class="stat-note">Half of our conversations no one else would understand.</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">10+</div>
+          <div class="stat-label">Chocolate &amp; Food Runs</div>
+          <p class="stat-note">Dining out with you feels undeniably perfect.</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1</div>
+          <div class="stat-label">Favorite Person</div>
+          <p class="stat-note">It's only and is always going to be you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       03. 9 THINGS I ADORE (INTERACTIVE FLIP CARDS)
+       ========================================= -->
+  <section id="reasons" class="section">
+    <div class="container reveal">
+      <span class="section-tag">03 / Special Pull-Out</span>
+      <h2 style="font-size: clamp(2rem, 4vw, 3.2rem);">9 Things I Adore About You</h2>
+      <p style="color: var(--ink-secondary); margin-top: 0.5rem;">Tap any card to flip it open.</p>
+
+      <div class="reasons-grid" id="reasons-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       BACK COVER & SURPRISE
+       ========================================= -->
+  <footer class="back-cover">
+    <div class="container reveal">
+      <span class="section-tag" style="justify-content: center;">Back Cover</span>
+      <h2>To Many More Issues Together</h2>
+      <p>
+        Thank you for nine unforgettable months, Pretty. Before you close this magazine, there’s one more surprise waiting for you.
+      </p>
+      <button class="btn-editorial" id="surprise-btn">Open Your Anniversary Surprise</button>
+
+      <div class="barcode-footer">
+        <div class="barcode"></div>
+        <span>Printed with love for Mrs. Twinamatsiko • Edition 09 • Priceless</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Anniversary Surprise Modal -->
+  <div class="modal-overlay" id="surprise-modal">
+    <div class="modal-ticket">
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <span class="section-tag" style="justify-content: center;">Official Voucher</span>
+      <h3>Happy 9 Months, Pretty!</h3>
+      <p>This digital voucher entitles you to one full anniversary date night, planned completely around your favorite things:</p>
+      <div class="ticket-box">
+        “Your favorite dinner + chocolate &amp; dessert of choice + a sunset walk &amp; unlimited hugs — Love, Noel.T.”
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       INTERACTIVE MAGAZINE SCRIPTS
+       ========================================= -->
+  <script>
+    const reasonsData = [
+      "The way your eyes light up when you talk about something you love.",
+      "Your contagious laugh that instantly fixes my worst days.",
+      "How thoughtful and caring you are toward the people around you.",
+      "The random little texts you send me in the middle of the day.",
+      "How safe, calm, and understood I feel whenever I'm holding your hand.",
+      "Your terrible/amazing jokes that make me smile every single time.",
+      "The effort you put into us and the little details you remember.",
+      "How effortlessly stunning you look, even when you just woke up.",
+      "Simply being you—my favorite person in the entire world."
+    ];
+
+    const reasonsGrid = document.getElementById("reasons-grid");
+    reasonsData.forEach((text, index) => {
+      const card = document.createElement("div");
+      card.className = "reason-card";
+      card.innerHTML = `
+        <div class="reason-inner">
+          <div class="reason-front">
+            <span class="num">0${index + 1}</span>
+            <span class="hint">Tap to reveal</span>
+          </div>
+          <div class="reason-back">
+            <p>“${text}”</p>
+          </div>
+        </div>
+      `;
+      card.addEventListener("click", () => card.classList.toggle("flipped"));
+      reasonsGrid.appendChild(card);
+    });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Surprise Modal & Lightweight Confetti
+    const surpriseBtn = document.getElementById("surprise-btn");
+    const modal = document.getElementById("surprise-modal");
+    const modalClose = document.getElementById("modal-close");
+
+    surpriseBtn.addEventListener("click", () => {
+      modal.classList.add("open");
+      launchConfetti();
+    });
+
+    modalClose.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#A84A44", "#B68D58", "#1D1B1A", "#E7DDD0", "#D98A82"];
+      const particles = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        w: Math.random() * 8 + 4,
+        h: Math.random() * 5 + 3,
+        vx: (Math.random() - 0.5) * 3,
+        vy: Math.random() * 3.5 + 2.5,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.15,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 160) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+  </script>
+</body>
+</html>
